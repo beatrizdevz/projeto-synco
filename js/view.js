@@ -1,4 +1,5 @@
 import { CONFIG, state } from './state.js';
+import { mudarStatus } from './app.js';
 
 export function atualizarTela() {
     document.getElementById('val-produzidas').innerText = state.pecas;
@@ -67,6 +68,9 @@ export function mudarStatusVisual() {
 export function limparAlertasVisual() {
     document.getElementById('lista-alertas').innerHTML = '<div id="msg-sem-alertas" style="text-align: center; color: #999; margin-top: 20px;">Nenhum alerta.</div>';
     document.getElementById('toast-container').innerHTML = '';
+
+    document.getElementById('sel-status').value = "produzindo";
+    mudarStatus(); 
 }
 
 export function adicionarAlertaLista(msg, hora) {

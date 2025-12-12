@@ -38,7 +38,7 @@ function mudarTurno() {
     View.atualizarDisplaysTempo();
 }
 
-function mudarStatus() {
+export function mudarStatus() {
     state.status = document.getElementById('sel-status').value;
     View.mudarStatusVisual();
 }
