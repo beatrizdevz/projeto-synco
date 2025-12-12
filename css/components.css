@@ -1,0 +1,82 @@
+.sidebar h2 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+    color: #444;
+}
+
+.control-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+select, button {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--border-color);
+    background-color: #fff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.1s;
+}
+
+select:focus, button:focus { outline: none; border-color: #000; }
+
+.btn-action {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.btn-action:hover { background-color: #f1f1f1; }
+.btn-action:active { transform: translateY(2px); }
+
+.btn-alert {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-color: #991b1b;
+}
+
+.btn-reset {
+    background-color: #27272a;
+    color: white;
+    border-color: #000;
+    margin-top: auto;
+}
+.btn-reset:hover { background-color: #000; }
+
+.status-tag {
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.card {
+    background: white;
+    border: var(--border-width) solid var(--border-color);
+    padding: 20px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.05);
+}
+
+.card-label {
+    position: absolute;
+    top: 15px; left: 20px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: #71717a;
+}

@@ -1,0 +1,44 @@
+aside.sidebar {
+    width: 290px;
+    background-color: var(--bg-sidebar);
+    border-right: var(--border-width) solid var(--border-color);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 10;
+    flex-shrink: 0;
+    overflow-y: auto;
+}
+
+main.content {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    min-width: 0;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: var(--border-width) solid var(--border-color);
+    background: white;
+    padding: 15px 25px;
+    margin-bottom: 25px;
+    border-radius: 6px;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.05);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 25px;
+    height: 100%;
+    min-height: 500px;
+}

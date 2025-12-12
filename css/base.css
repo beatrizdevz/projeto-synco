@@ -1,0 +1,25 @@
+:root {
+    --bg-sidebar: #e4e4e7;
+    --bg-main: #f8fafc;
+    --border-color: #18181b;
+    --border-width: 3px;
+    --accent-red: #ef4444;
+    --accent-green: #22c55e;
+    --accent-blue: #3b82f6;
+    --text-main: #27272a;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}

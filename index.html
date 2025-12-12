@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synco</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="custom-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 id="modal-title">Confirmação</h3>
+            <p id="modal-desc">Você tem certeza que deseja realizar esta ação?</p>
+            <div class="modal-actions">
+                <button class="btn-modal-cancel">CANCELAR</button>
+                <button class="btn-modal-confirm" id="btn-confirm-action">CONFIRMAR</button>
+            </div>
+        </div>
+    </div>
+
+    <aside class="sidebar">
+        <h2>Controle do Synco</h2>
+
+        <div class="control-group">
+            <label>Turno</label>
+            <select id="sel-turno">
+                <option value="1">1° Turno (Manhã)</option>
+                <option value="2">2° Turno (Tarde)</option>
+                <option value="3">3° Turno (Noite)</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label>Estado da Máquina</label>
+            <select id="sel-status">
+                <option value="produzindo">Produzindo</option>
+                <option value="parada">Parada</option>
+                <option value="manutencao">Em Manutenção</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label>Alertas</label>
+            <select id="sel-erro" style="margin-bottom: 8px;">
+                <option>Sobrecarga no motor</option>
+                <option>Falha de alimentação</option>
+                <option>Produto fora das especificações</option>
+                <option>Temperatura elevada</option>
+            </select>
+            <button id="btn-disparar-alerta" class="btn-action btn-alert">DISPARAR ALERTA</button>
+            <button id="btn-limpar-alertas" class="btn-action" style="margin-top: 5px;">LIMPAR ALERTAS</button>
+        </div>
+
+        <button id="btn-reset-prod" class="btn-action btn-reset">RESETAR A PRODUÇÃO</button>
+    </aside>
+
+    <main class="content">
+        <div id="toast-container"></div>
+
+        <header>
+            <div>
+                <span style="font-size: 0.8rem; font-weight: bold; color: #666; text-transform: uppercase;">Horário Atual</span>
+                <div class="clock-display" id="relogio-atual">09:40</div>
+            </div>
+            
+            <div>
+                <div id="badge-status" class="status-tag" style="background: #dcfce7; color: #166534; border-color: #166534;">EM PRODUÇÃO</div>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            
+            <div class="card">
+                <span class="card-label">Progresso da Meta</span>
+                <div class="meta-content">
+                    <div class="percent-big" id="txt-percent">37%</div>
+                    
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="bar-fill" style="width: 37%; background-color: #27272a;"></div>
+                    </div>
+                    
+                    <div class="meta-stats">
+                        <span>Unidades: <span id="val-produzidas" style="color: black;">75</span></span>
+                        <span>Meta: <span style="color: black;">200</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-label">Controle de Produção</span>
+                <div class="meta-content">
+                    <button id="btn-finalizar-unidade" class="btn-push">
+                        FINALIZAR UNIDADE
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-label">Tempo de Ciclo</span>
+                <div class="meta-content" style="justify-content: flex-start; padding-top: 20px;">
+                    <div class="cycle-display" id="txt-ciclo">00:52</div>
+                    
+                    <div class="cycle-details-box">
+                        <div class="cycle-row">
+                            <span>Tempo Total:</span>
+                            <strong id="txt-tempo-total">01:40:00</strong>
+                        </div>
+                        <div class="cycle-row">
+                            <span>Tempo de Produção:</span>
+                            <strong id="txt-tempo-ativo">01:35:00</strong>
+                        </div>
+                        <div class="cycle-row" style="margin-top: 5px; border-top: 1px solid #ccc; padding-top: 5px; font-size: 0.75rem; color: #777;">
+                            Fórmula: Tempo de Atividade / Unidades Produzidas
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="card-label">Lista de Alertas</span>
+                <div class="alerts-container" id="lista-alertas">
+                    <div id="msg-sem-alertas" style="text-align: center; color: #999; margin-top: 20px;">
+                        Nenhum alerta.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
